@@ -18,9 +18,10 @@ app.options("*", cors());
 //middleware
 app.use(express.json());
 app.use(morgan('tiny'));
+app.use('/public/uploads', express.static(__dirname + '/public/uploads'));
 
 //app.use(authJwt());
-/*app.use(
+app.use(
     expressJwt({
        secret:"secret-nice",
        algorithms: ['HS256'],
@@ -31,8 +32,8 @@ app.use(morgan('tiny'));
            { url: /\/api\/v1\/products(.*)/, methods: ['GET', 'OPTIONS'] },
            { url: /\/api\/v1\/categories(.*)/, methods: ['GET', 'OPTIONS'] },
           // { url: /\/api\/v1\/orders(.*)/, methods: ['GET', 'OPTIONS', 'POST'] },
-           `/api/v/users/login`,
-           `/api/v/users/register`
+           `/api/v1/users/login`,
+           `/api/v1/users/register`
            // { url: /(.*)/ },
        ]
    })
@@ -43,7 +44,7 @@ async function isRevoked(req, payload, done) {
     }
     
     done();
-    }*/
+    }
 app.use(errorHandler);
 
 
@@ -79,13 +80,13 @@ mongoose.connect(process.env.CONNECTION_STRING, {
     })
 
 //serveur
-/*app.listen(3000,()=>{
+app.listen(3000,()=>{
    
     console.log("Server is running on port http://localhost:3000");
 
-});*/
+});
 // production
-var serveur = app.listen(process.env.PORT || 3000, function () {
+/*var serveur = app.listen(process.env.PORT || 3000, function () {
     var port = server.address().port;
     console.log("Express is working on port" + port)
-})
+})*/
