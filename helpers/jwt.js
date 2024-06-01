@@ -19,11 +19,12 @@ function authJwt() {
     })
 }
 
-async function isRevoked(req,token) {
-    if(!token.payload.isAdmin) {
-        return false
+async function isRevoked(req, payload, done) {
+    if(!payload.isAdmin) {
+        done(null, true)
     }
-return true;
+
+    done();
 }
 
 
