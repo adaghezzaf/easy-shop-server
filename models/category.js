@@ -1,20 +1,28 @@
 const mongoose = require('mongoose');
 
-const productSchema=new mongoose.Schema({
+const categorySchema=new mongoose.Schema({
     name:{
         type:String,
         required:true
        },
     icon:{
         type:String,
-        required:true
+        
        },
     color:{
         type:String,
-        required:true
+        
        },
  
  
  
 })
-exports.Category=mongoose.model('Category',productSchema);
+
+categorySchema.method('toJSON', function(){
+    const { __v, ...object } = this.toObject();
+    const { _id:id, ...result } = object;
+    return { ...result, id };
+});
+
+exports.Category = mongoose.model('Category', categorySchema);
+
